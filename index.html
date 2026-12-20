@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6fa">
+  <meta name="description" content="A simple, organized place for all your notes.">
+  <title>Smart Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Smart Notes home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7 3.75h7.4L19 8.3v11.95H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z"/><path d="M14 4v5h5M9 13h6M9 16.5h6"/></svg>
+        </span>
+        <span class="brand-name">smart<span>notes</span></span>
+      </a>
+
+      <button class="new-note-button sidebar-new-note" id="sidebarNewNote" type="button">
+        <span class="plus-icon" aria-hidden="true">+</span>
+        <span>New note</span>
+        <span class="shortcut">N</span>
+      </button>
+
+      <nav class="sidebar-nav" aria-label="Note filters">
+        <p class="nav-label">WORKSPACE</p>
+        <button class="nav-item active" type="button" data-filter="all">
+          <span class="nav-icon all-icon" aria-hidden="true">▦</span>
+          <span>All notes</span>
+          <span class="nav-count" id="allCount">0</span>
+        </button>
+        <button class="nav-item" type="button" data-filter="pinned">
+          <span class="nav-icon" aria-hidden="true">⌑</span>
+          <span>Pinned</span>
+          <span class="nav-count" id="pinnedCount">0</span>
+        </button>
+
+        <p class="nav-label categories-label">CATEGORIES</p>
+        <button class="nav-item category-item" type="button" data-filter="Personal">
+          <span class="category-dot dot-personal"></span><span>Personal</span><span class="nav-count">0</span>
+        </button>
+        <button class="nav-item category-item" type="button" data-filter="College">
+          <span class="category-dot dot-college"></span><span>College</span><span class="nav-count">0</span>
+        </button>
+        <button class="nav-item category-item" type="button" data-filter="Work">
+          <span class="category-dot dot-work"></span><span>Work</span><span class="nav-count">0</span>
+        </button>
+        <button class="nav-item category-item" type="button" data-filter="Ideas">
+          <span class="category-dot dot-ideas"></span><span>Ideas</span><span class="nav-count">0</span>
+        </button>
+        <button class="nav-item category-item" type="button" data-filter="Important">
+          <span class="category-dot dot-important"></span><span>Important</span><span class="nav-count">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="storage-card">
+          <span class="storage-icon" aria-hidden="true">✦</span>
+          <div><strong>Your thoughts, organized.</strong><p>All notes are saved on this device.</p></div>
+        </div>
+        <div class="user-profile">
+          <div class="avatar" aria-hidden="true">S</div>
+          <div class="profile-copy"><strong>My workspace</strong><span>Personal account</span></div>
+          <span class="profile-menu" aria-hidden="true">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Open navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-slash">/</span><strong id="breadcrumbCurrent">All notes</strong></div>
+        <div class="topbar-actions">
+          <label class="search-box" for="searchInput">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
+            <input id="searchInput" type="search" placeholder="Search notes..." autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+            <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.7"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z"/></svg>
+          </button>
+          <button class="new-note-button topbar-new-note" id="topbarNewNote" type="button"><span class="plus-icon" aria-hidden="true">+</span>New note</button>
+        </div>
+      </header>
+
+      <section class="page-content">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow" id="todayLabel">YOUR SPACE, YOUR IDEAS</p>
+            <h1 id="pageTitle">All notes<span class="title-period">.</span></h1>
+            <p class="page-subtitle" id="pageSubtitle">A little space for everything on your mind.</p>
+          </div>
+          <div class="note-summary"><span class="summary-dot"></span><span id="summaryText">0 notes</span></div>
+        </div>
+
+        <div class="notes-toolbar">
+          <div class="view-label"><span class="view-grid-icon" aria-hidden="true">▦</span><span id="viewLabel">All notes</span></div>
+          <label class="sort-control" for="sortSelect"><span>Sort by</span>
+            <select id="sortSelect">
+              <option value="updated">Last edited</option>
+              <option value="created">Date created</option>
+              <option value="title">Title</option>
+            </select>
+            <span class="select-chevron" aria-hidden="true">⌄</span>
+          </label>
+        </div>
+
+        <div class="notes-grid" id="notesGrid" aria-live="polite"></div>
+        <footer class="page-footer"><span>Made for the thoughts worth keeping.</span><span><span class="footer-sparkle">✳</span> Saved privately on this device</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <dialog class="note-dialog" id="noteDialog" aria-labelledby="dialogTitle">
+    <form id="noteForm">
+      <div class="dialog-header">
+        <div><p class="dialog-eyebrow">YOUR WORKSPACE</p><h2 id="dialogTitle">Create a note</h2></div>
+        <button class="dialog-close" id="closeDialog" type="button" aria-label="Close dialog">×</button>
+      </div>
+      <label class="form-label" for="noteTitle">Title</label>
+      <input class="form-input title-input" id="noteTitle" name="title" type="text" maxlength="100" placeholder="Give your note a title..." required>
+      <label class="form-label" for="noteContent">Description</label>
+      <textarea class="form-input content-input" id="noteContent" name="content" rows="6" maxlength="5000" placeholder="Start writing your thoughts..." required></textarea>
+      <div class="form-bottom">
+        <label class="form-label category-form-label" for="noteCategory">Category</label>
+        <select class="form-input category-select" id="noteCategory" name="category">
+          <option>Personal</option><option>College</option><option>Work</option><option>Ideas</option><option>Important</option>
+        </select>
+        <label class="pin-checkbox"><input id="notePinned" type="checkbox"><span class="checkbox-custom"></span><span>Pin note</span></label>
+      </div>
+      <div class="dialog-actions">
+        <button class="cancel-button" id="cancelDialog" type="button">Cancel</button>
+        <button class="save-button" type="submit"><span aria-hidden="true">✓</span> Save note</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
